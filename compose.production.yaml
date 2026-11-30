@@ -6,7 +6,7 @@ x-log: &logs
     max-file: "3"
 services:
   db:
-    image: postgres:18.4-alpine
+    image: postgres:19.0-alpine
     entrypoint: ["sh", "/basic/postgres18-guard.sh", "start"]
     command: ["postgres"]
     environment:
@@ -95,7 +95,7 @@ services:
     restart: unless-stopped
     logging: *logs
   backup:
-    image: postgres:18.4-alpine
+    image: postgres:19.0-alpine
     environment:
       PGHOST: db
       PGUSER: basic_admin
