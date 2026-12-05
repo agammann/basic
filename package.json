@@ -31,14 +31,14 @@
     "package:release": "node scripts/package-release.mjs"
   },
   "dependencies": {
-    "@modelcontextprotocol/sdk": "1.32.0",
+    "@modelcontextprotocol/sdk": "1.32.2",
     "ajv": "8.20.0",
     "ajv-formats": "3.0.1",
     "dotenv": "18.0.10",
     "drizzle-orm": "0.45.4",
     "ipaddr.js": "2.5.0",
     "next": "16.4.6",
-    "postgres": "3.4.9",
+    "postgres": "4.1.1",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "undici": "8.13.1",
@@ -46,9 +46,9 @@
   },
   "devDependencies": {
     "@playwright/test": "1.63.0",
-    "@tailwindcss/postcss": "4.3.3",
+    "@tailwindcss/postcss": "4.3.5",
     "@types/node": "26.6.6",
-    "@types/react": "19.3.0",
+    "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",
     "prettier": "3.9.10",
     "tailwindcss": "4.3.5",
