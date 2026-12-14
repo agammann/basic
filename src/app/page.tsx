@@ -215,14 +215,25 @@ export default async function Home({
                         ) && <p>Matches indexed name or description</p>}
                     </div>
                     <div>
-                      <strong>Setup requirements</strong>
+                      <strong>Setup requirements and permissions</strong>
                       {r.deployments.slice(0, 2).map((d) => (
                         <p key={d.id}>
                           {d.kind} · {d.transport}
                           <br />
+                          Runtime: {d.runtime || "unknown"}
+                          <br />
                           Authentication: {d.auth}
                           <br />
+                          Restricted read credentials documented: {d.restrictedRead}
+                          <br />
                           Pricing: {d.pricing}
+                          {d.restrictedRead === "unknown" && (
+                            <span className="secondary">
+                              <br />
+                              Read-only access is unconfirmed. Check the publisher’s
+                              required scopes and write access before connecting.
+                            </span>
+                          )}
                         </p>
                       ))}
                     </div>

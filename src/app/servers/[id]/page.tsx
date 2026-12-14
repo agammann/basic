@@ -117,6 +117,14 @@ export default async function ProfilePage({
                 Restricted read credentials: {d.restrictedRead}
               </p>
             </div>
+            {d.restrictedRead === "unknown" && (
+              <p className="notice">
+                Read-only access is unconfirmed for this deployment. Check the
+                publisher’s documentation for the minimum permissions. If prompted,
+                verify which resources the client can access and whether it can
+                write or delete data. Decline permissions you don’t need.
+              </p>
+            )}
             {Object.entries(clients).map(([key, c]) => {
               const setup = getSetup(p, key as keyof typeof clients, d.id);
               return (

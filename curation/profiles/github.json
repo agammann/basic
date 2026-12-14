@@ -101,9 +101,9 @@
       "value": "A personal access token is supported. OAuth support varies by host application. Server read-only mode removes write tools but is not itself a restricted credential.",
       "source": {
         "url": "https://raw.githubusercontent.com/github/github-mcp-server/main/README.md",
-        "collectedAt": "2026-09-09T04:36:23.765Z",
+        "collectedAt": "2026-12-14T06:40:21Z",
         "kind": "documented",
-        "scope": "Publisher documentation collected with registry version 1.12.1; not a release-tag audit"
+        "scope": "Publisher documentation only. The pinned version and runtime permissions were not tested."
       }
     },
     {

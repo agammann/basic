@@ -45,12 +45,12 @@
     },
     {
       "field": "authentication",
-      "value": "OAuth and personal API keys are documented. Permissions depend on the authorizing user and chosen credential.",
+      "value": "Linear documents OAuth 2.1 and API keys. The standard endpoint defaults to read-write access. Verify read-only consent, the read OAuth scope or a key limited to Read.",
       "source": {
         "url": "https://linear.app/docs/mcp",
-        "collectedAt": "2026-09-09T04:36:24.239Z",
+        "collectedAt": "2026-12-14T06:40:22Z",
         "kind": "documented",
-        "scope": "Publisher documentation collected with registry version 1.0.1; not a release-tag audit"
+        "scope": "Publisher documentation only. The pinned version and runtime permissions were not tested."
       }
     },
     {

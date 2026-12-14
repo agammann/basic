@@ -1,4 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
+import { renderToStaticMarkup } from "react-dom/server";
+import Home from "../src/app/page";
 import fs from "node:fs";
 import { profileSchema } from "../src/lib/types";
 
@@ -138,4 +140,14 @@ describe("search HTTP error contract (database fixture)", () => {
     expect((await GET(request("q=" + "x".repeat(4096)))).status).toBe(414);
     expect(sql).not.toHaveBeenCalled();
   });
+});
+
+it("shows setup and permission evidence on the matching search result", async () => {
+  const page = await Home({ searchParams: Promise.resolve({ q: "documentation" }) });
+  const result = renderToStaticMarkup(page).split('<article class="result">')[1].split("</article>")[0];
+  const deployment = profile.deployments[0];
+  expect(result).toContain("Read-only access is unconfirmed");
+  expect(result).toContain("Runtime: " + deployment.runtime);
+  expect(result).toContain("Authentication: " + deployment.auth);
+  expect(result).toContain("Restricted read credentials documented: " + deployment.restrictedRead);
 });

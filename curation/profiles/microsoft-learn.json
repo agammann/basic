@@ -80,9 +80,9 @@
       "value": "Publisher documents this hosted endpoint as free with no API key or login.",
       "source": {
         "url": "https://raw.githubusercontent.com/MicrosoftDocs/mcp/main/README.md",
-        "collectedAt": "2026-09-09T04:36:23.240Z",
+        "collectedAt": "2026-12-14T06:40:21Z",
         "kind": "documented",
-        "scope": "Publisher documentation collected with registry version 1.0.0; not a release-tag audit"
+        "scope": "Publisher documentation only. The pinned version and runtime permissions were not tested."
       }
     },
     {
@@ -90,9 +90,9 @@
       "value": "Publisher documents this hosted service as free.",
       "source": {
         "url": "https://raw.githubusercontent.com/MicrosoftDocs/mcp/main/README.md",
-        "collectedAt": "2026-09-09T04:36:23.240Z",
+        "collectedAt": "2026-12-14T06:40:21Z",
         "kind": "documented",
-        "scope": "Publisher documentation collected with registry version 1.0.0; not a release-tag audit"
+        "scope": "Publisher documentation only. The pinned version and runtime permissions were not tested."
       }
     },
     {
