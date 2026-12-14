@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.0.1
+
+- Show runtime, authentication and permission evidence in search results, flag unconfirmed read-only access and clarify local database setup.
+
 ## 2.0.0
 
 - **Breaking installation boundary:** deliver PostgreSQL 18 for fresh installations with explicit fresh-only confirmation, preserved legacy-volume refusal, initialization/cluster markers and guarded restart. Existing PostgreSQL 17 installations must retain their previous source and storage mapping until a separately reviewed migration; this release does not perform that migration.

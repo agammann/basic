@@ -5,7 +5,7 @@ import { getServer, searchServers } from "./search";
 import { getSetup } from "./setup";
 export function createMcpServer() {
   const server = new McpServer(
-    { name: "Basic", version: "2.0.0" },
+    { name: "Basic", version: "2.0.1" },
     {
       maxToolInputElements: 1000,
       instructions:
