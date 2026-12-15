@@ -2,8 +2,8 @@ import Link from "next/link";
 import { searchServers } from "@/lib/search";
 import { searchFromParams } from "@/lib/url";
 export const dynamic = "force-dynamic";
+const starter = "Find programming documentation";
 const examples = [
-  "Find programming documentation",
   "Search public websites without an API key",
   "Search repository issues",
   "Read project tasks using restricted credentials",
@@ -72,6 +72,13 @@ export default async function Home({
           </button>
         </div>
         <div className="examples">
+          <span>
+            Try{" "}
+            <Link style={{ textDecoration: "underline" }} href={"/?q=" + encodeURIComponent(starter)}>
+              {starter}
+            </Link>{" "}
+            to see Microsoft Learn and Context7.
+          </span>
           {examples.map((x) => (
             <Link key={x} href={"/?q=" + encodeURIComponent(x)}>
               {x}
@@ -159,6 +166,9 @@ export default async function Home({
               </strong>
               <span>Relevance, then evidence date</span>
             </div>
+            <p className="secondary">
+              “Stale” means the last check is old. The tool may still work.
+            </p>
             {result.truncated && (
               <p className="notice">
                 Showing matches from the first 2,000 relevant profiles. Narrow

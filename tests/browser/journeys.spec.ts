@@ -19,11 +19,16 @@ test("search to sourced profile and copyable setup", async ({
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(
     "Find the right tools for your agent.",
   );
+  await expect(page.getByText(/to see Microsoft Learn and Context7/)).toBeVisible();
+  await expect(page.getByText(/“Stale” means the last check is old/)).toBeVisible();
   await page
     .getByRole("link", { name: "Find programming documentation", exact: true })
     .click();
   await expect(
     page.getByRole("heading", { name: "Microsoft Learn", exact: true }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("heading", { name: "Context7", exact: true }),
   ).toBeVisible();
   await page
     .getByRole("link", { name: "View Microsoft Learn profile" })
