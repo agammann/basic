@@ -264,6 +264,14 @@ export default async function Home({
                               Evidence stale
                             </span>
                           )}
+                          {e.latest && (
+                            <div>
+                              Checked{" "}
+                              {new Date(e.latest.started_at)
+                                .toISOString()
+                                .slice(0, 10)}
+                            </div>
+                          )}
                         </div>
                       ))}
                       <p>Sources collected {r.collectedAt.slice(0, 10)}</p>
