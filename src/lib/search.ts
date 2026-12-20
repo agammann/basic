@@ -20,7 +20,7 @@ const synonyms: Record<string, string> = {
   readonly: "read",
 };
 const stop = new Set(
-  "find a an the for my agent agents me i need want to with using without no api key keys free paid remote local read only restricted credentials access search information about public please programming tool tools mcp server servers can you help looking am that lets allow allows do does it is would like".split(
+  "find a an the for my agent agents me i need want to with using without no api key keys keyless free paid remote local read only restricted credentials access search information about public please programming tool tools mcp server servers can you help looking am that lets allow allows do does it is would like".split(
     " ",
   ),
 );
@@ -30,7 +30,7 @@ export function parseTask(query: string, filters: Filters, auto = true) {
   const inferred: string[] = [];
   if (auto) {
     if (
-      /\b(without (an? )?api keys?|no api keys?)\b/.test(q) &&
+      /\b(without (an? )?api keys?|no api keys?|keyless)\b/.test(q) &&
       !applied.auth
     ) {
       applied.auth = "none";

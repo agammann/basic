@@ -9,9 +9,10 @@ export default async function ProfilePage({
   searchParams,
 }: {
   params: Promise<{ id: string }>;
-  searchParams: Promise<{ historyPage?: string }>;
+  searchParams: Promise<{ historyPage?: string; deployment?: string }>;
 }) {
-  const requestedPage = Number((await searchParams).historyPage ?? 1);
+  const { historyPage, deployment } = await searchParams;
+  const requestedPage = Number(historyPage ?? 1);
   const p = await getServer(
     (await params).id,
     Number.isInteger(requestedPage) &&
@@ -21,6 +22,9 @@ export default async function ProfilePage({
       : 1,
   );
   if (!p) notFound();
+  const deployments = [...p.deployments].sort(
+    (a, b) => Number(b.id === deployment) - Number(a.id === deployment),
+  );
   return (
     <div className="prose">
       <Link className="back" href="/">
@@ -86,7 +90,7 @@ export default async function ProfilePage({
           Review configuration before copying. Copying does not install anything
           or establish successful setup.
         </p>
-        {p.deployments.map((d) => (
+        {deployments.map((d) => (
           <div className="deployment" key={d.id}>
             <h3>
               {d.kind === "remote" ? "Remote service" : "Local package"} ·{" "}

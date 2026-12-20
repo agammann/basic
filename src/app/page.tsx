@@ -36,8 +36,21 @@ export default async function Home({
 }) {
   const params = await searchParams;
   let result;
+  let retry;
   try {
-    result = await searchServers(searchFromParams(params));
+    const input = searchFromParams(params);
+    result = await searchServers(input);
+    if (!result.total) {
+      const query = input.query.replace(
+        /\bduplicate\s+(?=github\s+issues?\b)/i,
+        "",
+      );
+      if (query !== input.query) {
+        const broader = await searchServers({ ...input, query, page: 1 });
+        if (broader.total)
+          retry = { pathname: "/", query: { ...params, q: query, page: 1 } };
+      }
+    }
   } catch {
     return (
       <div className="error">
@@ -52,6 +65,8 @@ export default async function Home({
   }
   const f = result.filters;
   const q = result.query;
+  const profileHref = (r: (typeof result.results)[number]) =>
+    `/servers/${r.id}?deployment=${r.deployments[0].id}`;
   return (
     <>
       <h1>Find the right tools for your agent.</h1>
@@ -180,10 +195,10 @@ export default async function Home({
                 <article className="result" key={r.id}>
                   <div className="resulttitle">
                     <h2>
-                      <Link href={"/servers/" + r.id}>{r.name}</Link>
+                      <Link href={profileHref(r)}>{r.name}</Link>
                     </h2>
                     <Link
-                      href={"/servers/" + r.id}
+                      href={profileHref(r)}
                       aria-label={"View " + r.name + " profile"}
                     >
                       View profile →
@@ -285,6 +300,13 @@ export default async function Home({
             ) : (
               <div className="empty">
                 <h2>No suitable matches</h2>
+                {retry && (
+                  <p>
+                    Duplicate detection is unconfirmed. Try a broader search with
+                    the same requirements.{" "}
+                    <Link href={retry}>Search GitHub issues</Link>
+                  </p>
+                )}
                 <p>
                   Try a more specific task, edit your requirements, or
                   explicitly include unknown requirements.

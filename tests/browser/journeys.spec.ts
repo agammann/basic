@@ -54,6 +54,30 @@ test("search to sourced profile and copyable setup", async ({
     ),
   ).toBe(true);
 });
+test("duplicate detection is only a retry for issue search", async ({ page }) => {
+  const query = "/?q=find+duplicate+GitHub+issues&setup=remote";
+  await page.goto(query + "&auth=none");
+  await expect(page.getByText("No suitable matches")).toBeVisible();
+  const retry = page.getByRole("link", { name: "Search GitHub issues" });
+  await expect(retry).toHaveCount(0);
+
+  await page.goto(query);
+  await expect(page.getByText("0 results", { exact: true })).toBeVisible();
+  await expect(page.getByText(/Duplicate detection is unconfirmed/)).toBeVisible();
+  await retry.click();
+  await expect(page.getByRole("heading", { name: "GitHub", exact: true })).toBeVisible();
+  await expect(page.getByLabel("Setup", { exact: true })).toHaveValue("remote");
+});
+
+test("keyless search opens the matching setup first", async ({ page }) => {
+  await page.goto("/?q=keyless+web+search");
+  await expect(page.getByLabel("Authentication", { exact: true })).toHaveValue("none");
+  await page.getByRole("link", { name: "View Firecrawl profile" }).click();
+  const setups = page.getByRole("heading", { name: /Remote service|Local package/ });
+  await expect(setups.first()).toContainText("hosted-keyless");
+  await expect(setups.last()).toContainText("local-0");
+});
+
 test("hard constraints and unknown controls remain shareable", async ({
   page,
 }) => {
