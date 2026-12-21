@@ -25,7 +25,7 @@ The redesigned Sites website and its D1 deployment are maintained in a separate 
 
 ## Quick start for developers
 
-For v2.0.1, use **Node.js 24.x** or **Node.js 26.13.1 or later within 26.x**, **pnpm 11.19.0**, Git, and Docker Engine/Desktop with Compose v2. CI tests Node 24.19.0 and 26.13.1 on Linux. **Breaking installation boundary:** v2 uses PostgreSQL 18 and guarded fresh initialization. Existing PostgreSQL 17 installations must stay on their previous source and mapping until a separately reviewed migration; do not initialize a new volume as a substitute. The immutable v1.0.0 source archive retains PostgreSQL 17 and its included instructions. See [Local setup](docs/SETUP.md). Port 3400 is the website and 55432 is local PostgreSQL.
+For v2.0.2, use **Node.js 24.x** or **Node.js 26.13.1 or later within 26.x**, **pnpm 11.19.0**, Git, and Docker Engine/Desktop with Compose v2. CI tests Node 24.19.0 and 26.13.1 on Linux. **Breaking installation boundary:** v2 uses PostgreSQL 18 and guarded fresh initialization. Existing PostgreSQL 17 installations must stay on their previous source and mapping until a separately reviewed migration; do not initialize a new volume as a substitute. The immutable v1.0.0 source archive retains PostgreSQL 17 and its included instructions. See [Local setup](docs/SETUP.md). Port 3400 is the website and 55432 is local PostgreSQL.
 
 **Local database required.** Run the setup steps below before `pnpm dev`, `pnpm build` or `pnpm test`. The build reads `DATABASE_URL` from the generated `.env` during page collection. Search needs a running PostgreSQL 18 database with migrations and curated profiles. Use the separate test database described below for tests.
 

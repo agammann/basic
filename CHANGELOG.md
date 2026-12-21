@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.0.2
+
+- Recognize “keyless” as a request for no API key and put the matching setup first when opening a profile from search.
+- Offer a broader GitHub issue search when a duplicate issue query has no matches and the same filters still allow results. Duplicate detection remains unconfirmed.
+- Show the latest applicable check date on search results, explain stale evidence and name the expected documentation matches.
+- This release covers the PostgreSQL application. Fresh installations require PostgreSQL 18. Existing PostgreSQL 17 installations must stay on their previous source and storage mapping pending a separate migration. The hosted Sites edition is unchanged.
+
 ## 2.0.1
 
 - Show runtime, authentication and permission evidence in search results, flag unconfirmed read-only access and clarify local database setup.
