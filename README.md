@@ -1,6 +1,6 @@
 # Basic
 
-**Find the right tools for your agent.**
+[**Find web search tools that work without a key**](https://basic-agent-tools.alx21.chatgpt.site/?q=keyless+web+search). For a narrower search, [try finding duplicate GitHub issues](https://basic-agent-tools.alx21.chatgpt.site/?q=find+duplicate+GitHub+issues&setup=remote). The suggested **Search GitHub issues** keeps the remote filter and leaves duplicate detection unconfirmed.
 
 **Website: [Open Basic](https://basic-agent-tools.alx21.chatgpt.site)**
 
