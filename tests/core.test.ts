@@ -23,6 +23,17 @@ describe("ordinary task phrasing", () => {
   ])("keeps the meaningful terms in %s", (query) => {
     expect(parseTask(query, { includeUnknown: false }).terms).toEqual(["github", "issues"]);
   });
+  it("ignores a dash separator", () => {
+    const filters = { includeUnknown: false };
+    expect(parseTask("GitHub -- issues", filters)).toEqual(parseTask("GitHub issues", filters));
+  });
+  it.each(["without a key", "no key", "without  an API key"])("infers %s", (phrase) => {
+    const q = "web search " + phrase;
+    const filters = { includeUnknown: false };
+    expect(parseTask(q, filters).filters.auth).toBe("none");
+    expect(parseTask(q, filters, false).filters.auth).toBeUndefined();
+    expect(parseTask(q, { ...filters, auth: "oauth" }).filters.auth).toBe("oauth");
+  });
   it("preserves explicit constraints and unsupported task terms", () => {
     const parsed = parseTask("Can you find a free remote tool for documentation without an API key", { includeUnknown: false });
     expect(parsed.terms).toEqual(["documentation"]);

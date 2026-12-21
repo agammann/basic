@@ -30,7 +30,7 @@ export function parseTask(query: string, filters: Filters, auto = true) {
   const inferred: string[] = [];
   if (auto) {
     if (
-      /\b(without (an? )?api keys?|no api keys?|keyless)\b/.test(q) &&
+      /\b((without\s+(an?\s+)?|no\s+)(api\s+)?keys?|keyless)\b/.test(q) &&
       !applied.auth
     ) {
       applied.auth = "none";
@@ -62,7 +62,7 @@ export function parseTask(query: string, filters: Filters, auto = true) {
       q
         .replace(/[^a-z0-9_-]+/g, " ")
         .split(" ")
-        .filter((t) => t.length > 1 && !stop.has(t)),
+        .filter((t) => t.length > 1 && /[a-z0-9]/.test(t) && !stop.has(t)),
     ),
   ];
   const groups = terms
