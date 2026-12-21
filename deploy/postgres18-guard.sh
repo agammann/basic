@@ -23,6 +23,13 @@ case "$mode" in
     [ "${BASIC_PG18_FRESH_INSTALL:-}" = 'confirmed-no-existing-basic-database' ] || fail 'fresh-install confirmation required'
     target_entries=$(ls -A "$target") || fail 'could not inspect PostgreSQL 18 storage'
     [ -z "$target_entries" ] || fail 'target storage is not empty; inspect it before any recovery'
+    # The image drops privileges before reading init scripts. Stage only these
+    # hooks inside the container, leaving restrictive host permissions intact.
+    init=/docker-entrypoint-initdb.d
+    if [ "${POSTGRES_USER:-}" = basic_admin ]; then
+      install -o postgres -m 0400 /basic/db-init.sh "$init/basic.sh" || fail 'cannot stage production role initialization'
+    fi
+    install -o postgres -m 0500 /basic/postgres18-ready.sh "$init/zz-basic-ready.sh" || fail 'cannot stage the completion hook'
     # mkdir is atomic: only one initializer can claim this fresh volume. The
     # attempt record remains even after failure, so an interrupted init cannot
     # be retried as if the target were fresh.

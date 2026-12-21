@@ -110,6 +110,9 @@ try {
 
   const production = `${prefix}production`;
   const prod = await launch(production, 'compose.production.yaml', true);
+  // Both hooks must be private to postgres even on a checkout with a permissive umask.
+  const hooks = cmd(['exec', prod, 'stat', '-c', '%U:%a', '/docker-entrypoint-initdb.d/basic.sh', '/docker-entrypoint-initdb.d/zz-basic-ready.sh']);
+  assert.deepEqual(hooks.stdout.trim().split('\n'), ['postgres:400', 'postgres:500']);
   const roles = cmd(['exec', prod, 'psql', '-U', 'basic_admin', '-d', 'basic', '-Atc', "SELECT count(*) FROM pg_roles WHERE rolname IN ('basic_reader','basic_operator')"]).stdout.trim();
   assert.equal(roles, '2');
   cmd(['exec', prod, 'psql', '-U', 'basic_admin', '-d', 'basic', '-v', 'ON_ERROR_STOP=1', '-c', "CREATE TABLE synthetic_backup(value text); INSERT INTO synthetic_backup VALUES ('fixture');"]);
@@ -185,7 +188,7 @@ try {
   const interruptedOld = `${prefix}interruptedold`, interruptedNew = `${prefix}interruptednew`;
   const readyScript = resolve('deploy/postgres18-ready.sh');
   const failingInit = resolve('tests/fixtures/pg18-init-fail.sh');
-  const interruptedArgs = ['run', '--network', 'none', '--entrypoint', 'sh', '-e', 'POSTGRES_PASSWORD=synthetic-interrupted-only', '-e', 'BASIC_PG18_FRESH_INSTALL=confirmed-no-existing-basic-database', '-v', `${interruptedOld}:/basic/legacy:ro`, '-v', `${interruptedNew}:/var/lib/postgresql`, '-v', `${guard}:/basic/guard.sh:ro`, '-v', `${failingInit}:/docker-entrypoint-initdb.d/yy-synthetic-failure.sh:ro`, '-v', `${readyScript}:/docker-entrypoint-initdb.d/zz-basic-ready.sh:ro`, 'postgres:18.4-alpine', '/basic/guard.sh'];
+  const interruptedArgs = ['run', '--network', 'none', '--entrypoint', 'sh', '-e', 'POSTGRES_PASSWORD=synthetic-interrupted-only', '-e', 'BASIC_PG18_FRESH_INSTALL=confirmed-no-existing-basic-database', '-v', `${interruptedOld}:/basic/legacy:ro`, '-v', `${interruptedNew}:/var/lib/postgresql`, '-v', `${guard}:/basic/guard.sh:ro`, '-v', `${failingInit}:/docker-entrypoint-initdb.d/yy-synthetic-failure.sh:ro`, '-v', `${readyScript}:/basic/postgres18-ready.sh:ro`, 'postgres:18.4-alpine', '/basic/guard.sh'];
   rejected([...interruptedArgs, 'initialize', 'postgres'], /synthetic initialization failure/i);
   rejected([...interruptedArgs, 'start', 'postgres'], /marker is missing/i);
   rejected([...interruptedArgs, 'initialize', 'postgres'], /target storage is not empty/i);
@@ -196,7 +199,7 @@ try {
   // affect the guard race; neither volume existed before this fixture.
   assert.equal(cmd(['volume', 'create', raceOld]).stdout.trim(), raceOld);
   assert.equal(cmd(['volume', 'create', raceNew]).stdout.trim(), raceNew);
-  const raceArgs = ['run', '--network', 'none', '--entrypoint', 'sh', '-e', 'BASIC_PG18_FRESH_INSTALL=confirmed-no-existing-basic-database', '-v', `${raceOld}:/basic/legacy:ro`, '-v', `${raceNew}:/var/lib/postgresql`, '-v', `${guard}:/basic/guard.sh:ro`, 'postgres:18.4-alpine', '/basic/guard.sh', 'initialize', 'postgres', '--help'];
+  const raceArgs = ['run', '--network', 'none', '--entrypoint', 'sh', '-e', 'BASIC_PG18_FRESH_INSTALL=confirmed-no-existing-basic-database', '-v', `${raceOld}:/basic/legacy:ro`, '-v', `${raceNew}:/var/lib/postgresql`, '-v', `${guard}:/basic/guard.sh:ro`, '-v', `${readyScript}:/basic/postgres18-ready.sh:ro`, 'postgres:18.4-alpine', '/basic/guard.sh', 'initialize', 'postgres', '--help'];
   const race = () => new Promise((done, reject) => {
     const child = spawn('docker', raceArgs, { env, stdio: 'ignore' });
     child.once('error', reject); child.once('exit', (code) => done(code));

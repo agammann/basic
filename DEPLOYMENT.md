@@ -36,6 +36,8 @@ sudo sh deploy/worker-egress.sh
 docker compose -p basic-production --env-file deploy/production.env -f compose.production.yaml up -d web caddy worker backup
 ```
 
+Keep your usual umask, including `077`. On a fresh installation the guard copies only the read-only role and completion scripts into the container before PostgreSQL drops privileges. The copies are private to `postgres`. Leave host file permissions and private environment files unchanged. If an earlier install failed with a permission error after initialization began, preserve its volumes and follow the [recovery instructions](docs/SETUP.md#postgresql-18-initialization-and-recovery).
+
 `db-init.sh` creates a catalog reader role and a non-superuser operator role on the first initialization. Changing environment passwords later does not rotate existing PostgreSQL role passwords; perform deliberate SQL credential rotation and update dependent services together.
 
 The worker's egress network uses 172.30.89.0/24, with address 172.30.89.10. Confirm it does not conflict with existing host networks. The firewall rules affect only that source address. The internal database network is separate. Persist firewall rules using the host's supported mechanism and verify after every reboot. IPv6 is not enabled for this egress network. The app-level fetcher independently rejects nonpublic IPv4/IPv6 destinations.

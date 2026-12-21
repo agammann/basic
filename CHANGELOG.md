@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.0.3
+
+- Support fresh PostgreSQL 18 initialization with a restrictive umask. The container stages private copies of the initialization scripts without changing host permissions. Existing PostgreSQL 17 installations still require a separate migration.
+- The separate hosted Sites edition is unchanged.
+
 ## 2.0.2
 
 - Recognize “keyless” as a request for no API key and put the matching setup first when opening a profile from search.
