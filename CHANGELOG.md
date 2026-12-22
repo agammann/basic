@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.0.4
+
+- Search ignores punctuation-only separators and recognizes queries for tools that need no API key.
+
 ## 2.0.3
 
 - Support fresh PostgreSQL 18 initialization with a restrictive umask. The container stages private copies of the initialization scripts without changing host permissions. Existing PostgreSQL 17 installations still require a separate migration.
