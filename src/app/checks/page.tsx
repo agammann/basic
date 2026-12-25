@@ -9,6 +9,10 @@ export default function Checks() {
       </p>
       <section>
         <h2>What the labels mean</h2>
+        <p>
+          Try the <a href="/mock-tool.html">isolated fictional mock tool lab</a>.
+          Its results are simulated and are not recorded provider checks.
+        </p>
         <ul>
           <li>
             <strong>Metadata validated:</strong> the imported record passed its

@@ -71,7 +71,8 @@ export default async function Home({
     <>
       <h1>Find the right tools for your agent.</h1>
       <p className="lead">
-        Search MCP servers, understand setup, and inspect the evidence.
+        Search MCP servers, understand setup, and inspect the evidence.{" "}
+        <a href="/mock-tool.html">Try a fictional tool call</a>.
       </p>
       <form key={JSON.stringify([q, f, params.auto === "off"])} action="/" id="search">
         <div className="searchbar">

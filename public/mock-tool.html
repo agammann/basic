@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Basic · Mock tool lab</title>
+<style>
+:root{font:16px/1.55 system-ui,sans-serif;color:#14171c;background:#fff}
+*{box-sizing:border-box}body{margin:0}main{max-width:900px;margin:auto;padding:24px}
+a{color:#064eff}h1{font-size:clamp(2rem,5vw,3rem);line-height:1.1;margin:20px 0 10px}
+h2{font-size:1.2rem}label{display:block;font-weight:600;margin:12px 0 4px}
+input,select,button{font:inherit;border:1px solid #b9c3d2;border-radius:8px;padding:10px;min-height:44px}
+input,select{display:block;width:100%;background:white;color:inherit}button{cursor:pointer;background:#064eff;color:white;border-color:#064eff;font-weight:650}
+button.secondary{background:white;color:#064eff}.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+:focus-visible{outline:3px solid #064eff;outline-offset:3px}
+.note{padding:16px;background:#edf3ff;border-radius:12px;border:1px solid #bfd0f7}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
+section{border:1px solid #dce0e7;border-radius:12px;padding:18px;min-width:0}pre{padding:12px;background:#f2f4f7;border-radius:8px;white-space:pre-wrap;overflow-wrap:anywhere}
+.status{font-weight:650;margin:12px 0}.fine{font-size:.93rem;color:#465369}
+</style>
+</head>
+<body><main>
+<a href="/">Basic catalog</a> · <a href="/checks">How recorded checks work</a>
+<h1>Try a fictional tool call</h1>
+<p class="note"><strong>Isolated simulation.</strong> Run one of two built-in fictional tools. No network, credentials, commands, provider tools, catalog writes or account access. The example is not a real capability test.</p>
+<div class="grid">
+<section>
+<h2>Choose a call</h2>
+<label for="tool">Mock tool</label><select id="tool"><option value="search_docs">search_docs</option><option value="get_issue">get_issue</option></select>
+<p id="description" class="fine"></p>
+<label id="argument-label" for="argument">Query</label>
+<input id="argument" maxlength="120" value="retry" autocomplete="off">
+<p id="example" class="fine"></p>
+<div class="actions"><button id="run" type="button">Run mock tool</button><button id="reset" class="secondary" type="button">Reset</button></div>
+</section>
+<section>
+<h2>Tool call and response</h2>
+<p class="fine">This request never leaves the page.</p>
+<pre id="request"></pre><p id="status" class="status" role="status">Waiting for a mock call.</p><pre id="result" aria-label="Mock response"></pre>
+</section>
+</div>
+<section style="margin-top:18px">
+<h2>Recorded evidence is different</h2>
+<p>For example, Basic's published coverage report records the Cerebrium docs endpoint returning three tool schemas on <time datetime="2026-09-09T04:55:02.798Z">September 9, 2026, 04:55 UTC</time>. No provider tool was executed. This historical observation is not a current health check.</p>
+<p><a href="https://github.com/agammann/basic/blob/8c72cb88d0a7c32a1db49875219cf6220467889c/reports/verification-coverage.json">Recorded coverage report and source date</a></p>
+</section>
+</main><script>
+"use strict";
+const $=id=>document.getElementById(id);
+const fixtures=Object.freeze([
+  {id:"mock-doc-1",title:"Retry policy",excerpt:"Retry transient failures with a bounded delay."},
+  {id:"mock-doc-2",title:"Cache policy",excerpt:"Refresh the sample cache after it expires."}
+]);
+const issues=Object.freeze([{id:42,title:"Sample button state",state:"open"},{id:43,title:"Sample empty state",state:"closed"}]);
+function mockCall(name,input){
+  if(name==="search_docs"){
+    const query=input.trim();
+    if(!query||query.length>120)return {isError:true,error:"Enter a query from 1 to 120 characters."};
+    const needle=query.toLowerCase();
+    return {isError:false,mock:true,results:fixtures.filter(doc=>(doc.title+" "+doc.excerpt).toLowerCase().includes(needle))};
+  }
+  if(name==="get_issue"){
+    if(!/^[1-9][0-9]{0,5}$/.test(input))return {isError:true,error:"Enter a positive whole issue number up to six digits."};
+    const issue=issues.find(row=>row.id===Number(input));
+    return issue?{isError:false,mock:true,issue}:{isError:true,error:"No such fictional issue."};
+  }
+  return {isError:true,error:"Unknown mock tool."};
+}
+function payload(){
+  const name=$("tool").value, input=$("argument").value;
+  return {name,arguments:name==="search_docs"?{query:input}:{issue:input}};
+}
+function render(){
+  const doc=$("tool").value==="search_docs";
+  $("description").textContent=doc?"Search two built-in synthetic document excerpts.":"Look up one of two fictional issue records.";
+  $("argument-label").textContent=doc?"Query":"Issue number";
+  $("example").textContent=doc?"Try retry, cache, or a word that has no matches.":"Try 42, 43, or an unknown number.";
+  $("request").textContent=JSON.stringify(payload(),null,2);
+  $("status").textContent="Waiting for a mock call.";$("result").textContent="";
+}
+$("tool").onchange=()=>{$("argument").value=$("tool").value==="search_docs"?"retry":"42";render();};
+$("argument").oninput=render;
+$("run").onclick=()=>{
+  const result=mockCall($("tool").value,$("argument").value);
+  $("status").textContent=result.isError?"Mock tool error":"Mock tool completed";
+  $("result").textContent=JSON.stringify(result,null,2);
+};
+$("reset").onclick=()=>{$("tool").value="search_docs";$("argument").value="retry";render();};
+render();
+</script></body></html>
