@@ -176,6 +176,7 @@ export default async function ProfilePage({
       </section>
       <section>
         <h2>Verification history</h2>
+        <p>December 25 protocol recheck: eight approved endpoints were attempted, but this environment received no verified HTTP responses. Historical evidence is not refreshed by an inconclusive attempt. <a href="/verification-refresh.json">View separate dated evidence</a>.</p>
         <p>
           Initialization and tool listing check protocol connectivity. They do
           not test functional behavior or establish safety.

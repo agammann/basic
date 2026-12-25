@@ -8,6 +8,11 @@ export default function Checks() {
         Evidence describes a specific observation, at a specific time.
       </p>
       <section>
+        <h2>Latest separate protocol recheck</h2>
+        <p><strong>December 25, 2026 · 8 attempts, no verified responses.</strong> A bounded anonymous check of the eight approved destinations could not obtain HTTP responses from the execution environment. No credentials or tools were used. This is inconclusive, not a finding that these providers are unavailable. Older catalog observations keep their original dates and stale labels.</p>
+        <p><a href="/verification-refresh.json">View the dated recheck evidence (JSON)</a>.</p>
+      </section>
+      <section>
         <h2>What the labels mean</h2>
         <p>
           Try the <a href="/mock-tool.html">isolated fictional mock tool lab</a>.
