@@ -34,7 +34,12 @@ export default async function Home({
 }: {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
-  const params = await searchParams;
+  const params = Object.fromEntries(
+    Object.entries(await searchParams).map(([key, value]) => [
+      key,
+      Array.isArray(value) ? value.at(-1) : value,
+    ]),
+  );
   let result;
   let retry;
   try {
@@ -63,6 +68,8 @@ export default async function Home({
       </div>
     );
   }
+  const lastPage = Math.ceil(result.total / result.limit);
+  const outOfRange = result.total > 0 && result.page > lastPage;
   const f = result.filters;
   const q = result.query;
   const profileHref = (r: (typeof result.results)[number]) =>
@@ -298,6 +305,14 @@ export default async function Home({
                   </div>
                 </article>
               ))
+            ) : outOfRange ? (
+              <div className="empty">
+                <h2>Page {result.page} is out of range</h2>
+                <p>Results end on page {lastPage}.</p>
+                <Link href={{ pathname: "/", query: { ...params, page: lastPage } }}>
+                  Go to page {lastPage}
+                </Link>
+              </div>
             ) : (
               <div className="empty">
                 <h2>No suitable matches</h2>
@@ -316,7 +331,7 @@ export default async function Home({
               </div>
             )}
             <div className="pagination">
-              {result.page > 1 && (
+              {result.page > 1 && !outOfRange && (
                 <Link
                   href={
                     "/?" +
