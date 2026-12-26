@@ -4,6 +4,13 @@ import assert from "node:assert/strict";
 // Run against a Basic instance you control. No publisher tools are invoked.
 const base = process.env.TEST_BASE_URL ?? "http://localhost:3400";
 const request = (path) => fetch(new URL(path, base), { signal: AbortSignal.timeout(15000) });
+const lab = await request("/mock-tool.html");
+assert.equal(lab.status, 200, "The fictional tool lab must be available");
+assert.match(await lab.text(), /<title>Basic · Mock tool lab<\/title>/i);
+const evidence = await request("/verification-refresh.json");
+assert.equal(evidence.status, 200, "The dated recheck evidence must be available");
+assert.ok(Array.isArray((await evidence.json()).attempts));
+
 const scenarios = [
   ...JSON.parse(await fs.readFile("evaluation/development.json", "utf8")),
   ...JSON.parse(await fs.readFile("evaluation/held-out.json", "utf8")),
