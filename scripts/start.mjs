@@ -3,6 +3,7 @@ import { spawn } from "node:child_process";
 import "dotenv/config";
 await mkdir(".next/standalone/.next", { recursive: true });
 await cp(".next/static", ".next/standalone/.next/static", { recursive: true });
+await cp("public", ".next/standalone/public", { recursive: true });
 const child = spawn(process.execPath, [".next/standalone/server.js"], {
   stdio: "inherit",
   env: {

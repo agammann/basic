@@ -6,6 +6,7 @@ COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 RUN pnpm install --frozen-lockfile
 COPY tsconfig.json next-env.d.ts next.config.ts postcss.config.mjs ./
 COPY src ./src
+COPY public ./public
 COPY scripts ./scripts
 COPY migrations ./migrations
 COPY schemas ./schemas
@@ -19,6 +20,7 @@ ENV NODE_ENV=production NEXT_TELEMETRY_DISABLED=1 PORT=3400 HOSTNAME=0.0.0.0
 WORKDIR /app
 COPY --from=build --chown=node:node /app/.next/standalone ./
 COPY --from=build --chown=node:node /app/.next/static ./.next/static
+COPY --from=build --chown=node:node /app/public ./public
 USER node
 EXPOSE 3400
 HEALTHCHECK --interval=30s --timeout=5s --retries=3 CMD node -e "fetch('http://localhost:3400/health').then(r=>{if(!r.ok)process.exit(1)}).catch(()=>process.exit(1))"
