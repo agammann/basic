@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.0.5
+
+- Try a fictional tool call and return to a valid results page without losing filters.
+
 ## 2.0.4
 
 - Search ignores punctuation-only separators and recognizes queries for tools that need no API key.
